@@ -1,4 +1,3 @@
-import {cardList} from "./data/data.js";
 import {useState} from "react";
 import {Route, Routes} from "react-router-dom";
 import MainPage from "./pages/MainPage.jsx";
@@ -14,24 +13,17 @@ function AppRoutes(){
 
     const [isAuth, setIsAuth] = useState(false);
 
-    const [loading, setLoading] = useState(false);
-
-
-    // setTimeout(() => {
-    //     setLoading(false);
-    // }, 3000)
-
     return (
         <Routes>
             <Route element={<PrivateRoute isAuth={isAuth}/>}>
-                <Route path="/" element={<MainPage cards={cardList} loading={loading}/>}>
+                <Route path="/" element={<MainPage/>}>
                     <Route path="/card/add" element={<NewCardPage/>}/>
                     <Route path="/card/:id" element={<PopBrowsePage/>}/>
                     <Route path="/exit" element={<PopExitPage setIsAuth={setIsAuth}/>}/>
                 </Route>
             </Route>
             <Route path="/sign-in" element={<SignInPage setIsAuth={setIsAuth}/>}/>
-            <Route path="/sign-up" element={<SignUpPage/>}/>
+            <Route path="/sign-up" element={<SignUpPage setIsAuth={setIsAuth}/>}/>
             <Route path="*" element={<Page404/>}/>
         </Routes>
     )
