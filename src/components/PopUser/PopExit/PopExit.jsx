@@ -7,7 +7,7 @@ import {
     SPopExitFormGroup
 } from "./PopExit.styled.js";
 import {Link, useNavigate} from "react-router-dom";
-import {useState} from "react";
+
 
 function PopExit({setIsAuth}) {
     const navigate = useNavigate()
@@ -17,8 +17,6 @@ function PopExit({setIsAuth}) {
         setIsAuth(false);
         navigate("/sign-in")
     }
-
-    const [isOpen, setIsOpen] = useState(false);
 
     return(
         <SPopExit>
@@ -30,10 +28,10 @@ function PopExit({setIsAuth}) {
                     <SPopExitForm>
                         <SPopExitFormGroup>
                             <SPopExitButtonYes onClick={handleLogout}>
-                                <a>Да, выйти</a>
+                                Да, выйти
                             </SPopExitButtonYes>
                             <SPopExitButtonNo>
-                               <Link to="/"><a>Нет, остаться</a></Link>
+                               <Link to="/">Нет, остаться</Link>
                             </SPopExitButtonNo>
                         </SPopExitFormGroup>
                     </SPopExitForm>

@@ -9,7 +9,6 @@ function Header() {
 
     const handleNewCard = () => {
         navigate("/card/add")
-        console.log(handleNewCard)
     }
 
     return (
